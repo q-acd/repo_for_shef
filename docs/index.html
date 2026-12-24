@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Морковчик без еды — 40 с</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#05070c;overflow:hidden;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:#fff}
+#stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;transform-origin:center center;overflow:hidden;box-shadow:0 0 90px rgba(0,0,0,.85);transition:background 1.1s ease;background:radial-gradient(120% 90% at 50% 25%,#241e44 0%,#12102a 48%,#07080f 100%)}
+#stage[data-s="1"]{background:radial-gradient(120% 90% at 50% 25%,#0f3a3f 0%,#0b1c26 50%,#060a0e 100%)}
+#stage[data-s="2"]{background:radial-gradient(120% 90% at 50% 25%,#3b2a1c 0%,#1a1210 55%,#08090c 100%)}
+#stage[data-s="3"]{background:radial-gradient(120% 90% at 50% 25%,#1c2f4f 0%,#101a2c 55%,#070a12 100%)}
+#stage[data-s="4"]{background:radial-gradient(120% 90% at 50% 25%,#1b2c4a 0%,#0f1727 55%,#060911 100%)}
+#stage[data-s="5"]{background:radial-gradient(120% 90% at 50% 25%,#2a2248 0%,#14102a 55%,#07070f 100%)}
+#stage[data-s="6"]{background:radial-gradient(120% 90% at 50% 25%,#3d2e14 0%,#1c1510 55%,#0a0806 100%)}
+#stage[data-s="7"]{background:radial-gradient(120% 90% at 50% 25%,#3c1b1b 0%,#1a0f12 55%,#080607 100%)}
+#stage[data-s="8"]{background:radial-gradient(120% 90% at 50% 25%,#123047 0%,#0b1826 55%,#05080d 100%)}
+#glow{position:absolute;left:50%;top:46%;width:660px;height:660px;margin-left:-330px;margin-top:-330px;border-radius:50%;background:radial-gradient(circle,rgba(255,178,77,.16),rgba(255,178,77,0) 65%);animation:glow 4s ease-in-out infinite;pointer-events:none}
+@keyframes glow{0%,100%{opacity:.5;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+#vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 170px rgba(0,0,0,.78)}
+#prog{position:absolute;left:0;top:0;height:6px;width:0;background:linear-gradient(90deg,#ffb24d,#ff7a45);z-index:6}
+.clock{position:absolute;left:50%;top:64px;width:340px;height:340px;transform:translateX(-50%);transition:opacity .4s}
+.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.10)}
+.ring .fg{stroke:#ffb24d;stroke-dasharray:942.5;stroke-dashoffset:942.5;transition:stroke-dashoffset .12s linear;filter:drop-shadow(0 0 10px rgba(255,178,77,.55))}
+.hnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#num{font-size:132px;font-weight:800;line-height:1;letter-spacing:-2px;display:block;transform-origin:center}
+#num.pop{animation:numpop .5s ease}
+@keyframes numpop{0%{transform:scale(.7);opacity:.4}60%{transform:scale(1.09)}100%{transform:scale(1);opacity:1}}
+#unit{font-size:32px;color:#ffcd82;font-weight:600;margin-top:2px}
+#mode{font-size:22px;color:#8fa3c0;letter-spacing:3px;text-transform:uppercase;margin-top:4px;transition:opacity .3s}
+.bunny{position:absolute;left:50%;bottom:292px;width:400px;transform:translateX(-50%);animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-12px)}}
+.bunny svg{transform-origin:50% 100%;display:block}
+.bunny.pop svg{animation:pop .55s ease}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.08) rotate(-2deg)}100%{transform:scale(1)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97.5%{transform:scaleY(.08)}}
+#sweat{display:none}
+#stage[data-s="5"] #sweat,#stage[data-s="6"] #sweat,#stage[data-s="7"] #sweat{display:block;animation:sweat 1.3s ease-in-out infinite}
+@keyframes sweat{0%{opacity:0;transform:translateY(-8px)}30%{opacity:1}100%{opacity:0;transform:translateY(28px)}}
+#sub{position:absolute;left:24px;right:24px;bottom:34px;display:flex;justify-content:center}
+#subBox{max-width:672px;background:rgba(6,9,16,.78);border:2px solid rgba(255,255,255,.08);border-radius:26px;padding:18px 26px;font-size:36px;line-height:1.3;font-weight:600;text-align:center;opacity:0;transform:translateY(12px);transition:opacity .28s,transform .28s}
+#subBox.on{opacity:1;transform:none}
+#cta{position:absolute;left:50%;bottom:190px;transform:translateX(-50%) scale(.9);opacity:0;transition:opacity .35s,transform .35s;background:#e8452f;padding:14px 34px;border-radius:100px;font-size:30px;font-weight:800;letter-spacing:1px;box-shadow:0 10px 30px rgba(232,69,47,.45);white-space:nowrap}
+#stage[data-s="8"] #cta{opacity:1;transform:translateX(-50%) scale(1);animation:pulseBtn 1.1s ease-in-out infinite}
+@keyframes pulseBtn{50%{transform:translateX(-50%) scale(1.06)}}
+#veil{position:absolute;inset:0;background:rgba(4,6,12,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;z-index:5}
+#veil.gone{display:none}
+#startBtn{font-size:44px;font-weight:700;padding:28px 64px;border-radius:100px;border:none;cursor:pointer;background:#ffb24d;color:#15181f;box-shadow:0 12px 34px rgba(255,178,77,.35)}
+#hint{font-size:20px;color:#9fb0cc;text-align:center;max-width:560px;line-height:1.45;padding:0 30px}
+.dlbtn{font-size:20px;padding:14px 26px;border-radius:14px;border:1px solid #37475f;background:#131a28;color:#cfe0ff;cursor:pointer}
+#endcard{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;background:rgba(4,6,12,.55);z-index:4}
+#endcard.on{display:flex}
+</style>
+</head>
+<body>
+<div id="stage" data-s="0">
+  <div id="glow"></div>
+  <div id="prog"></div>
+  <div class="clock" id="clock">
+    <svg class="ring" viewBox="0 0 340 340"><circle class="bg" cx="170" cy="170" r="150"/><circle class="fg" id="ringFg" cx="170" cy="170" r="150"/></svg>
+    <div class="hnum"><div id="num">0</div><div id="unit"></div><div id="mode">без еды</div></div>
+  </div>
+  <div class="bunny" id="bunny">
+    <svg viewBox="0 0 360 520" xmlns="http://www.w3.org/2000/svg">
+      <g transform="rotate(-6 150 150)"><ellipse cx="128" cy="74" rx="27" ry="76" fill="#dfe3e8"/><ellipse cx="128" cy="82" rx="13" ry="52" fill="#f3c0cd"/></g>
+      <g transform="rotate(6 210 150)"><ellipse cx="232" cy="74" rx="27" ry="76" fill="#dfe3e8"/><ellipse cx="232" cy="82" rx="13" ry="52" fill="#f3c0cd"/></g>
+      <rect x="112" y="436" width="54" height="76" rx="20" fill="#3c2f58"/>
+      <rect x="194" y="436" width="54" height="76" rx="20" fill="#3c2f58"/>
+      <ellipse cx="139" cy="510" rx="36" ry="13" fill="#cfd4db"/>
+      <ellipse cx="221" cy="510" rx="36" ry="13" fill="#cfd4db"/>
+      <rect x="76" y="252" width="208" height="204" rx="76" fill="#1f4a37"/>
+      <rect x="44" y="276" width="48" height="150" rx="24" fill="#1a3f2f"/>
+      <rect x="268" y="276" width="48" height="150" rx="24" fill="#1a3f2f"/>
+      <ellipse cx="180" cy="152" rx="120" ry="110" fill="#d8dce2"/>
+      <g class="eye"><circle cx="94" cy="146" r="35" fill="#fff"/><circle cx="98" cy="150" r="15" fill="#1b1b22"/></g>
+      <g class="eye"><circle cx="266" cy="146" r="35" fill="#fff"/><circle cx="262" cy="150" r="15" fill="#1b1b22"/></g>
+      <ellipse cx="180" cy="208" rx="68" ry="46" fill="#f5f6f8"/>
+      <ellipse cx="180" cy="186" rx="15" ry="11" fill="#7d8794"/>
+      <path d="M158 212 q22 20 44 0" stroke="#2b2b33" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <g id="sweat"><path d="M300 104 q9 12 0 20 q-9 -8 0 -20" fill="#7fd3ff"/><path d="M318 150 q7 10 0 16 q-7 -6 0 -16" fill="#7fd3ff"/></g>
+    </svg>
+  </div>
+  <div id="cta">▶ ПОДПИСАТЬСЯ</div>
+  <div id="sub"><div id="subBox"></div></div>
+  <div id="vignette"></div>
+  <div id="endcard">
+    <div style="font-size:72px;font-weight:800">Готово</div>
+    <div style="font-size:24px;color:#9fb0cc">40 секунд отработаны</div>
+    <button class="dlbtn">Скачать звук (WAV, 40 с)</button>
+  </div>
+  <div id="veil">
+    <button id="startBtn">▶ Старт</button>
+    <div id="hint">Запись экрана 720×1280 (или окно 9:16). Звук идёт с этой же вкладки — включи «запись звука системы».</div>
+    <button class="dlbtn">Скачать звук (WAV, 40 с)</button>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage'),num=$('num'),unit=$('unit'),mode=$('mode'),ringFg=$('ringFg'),subBox=$('subBox'),clock=$('clock'),veil=$('veil'),endcard=$('endcard'),bunny=$('bunny'),prog=$('prog');
+function fit(){const s=Math.min(innerWidth/720,innerHeight/1280);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+const SCENES=[
+ {t:0,    hour:null, unit:'',      text:'Что если ты не будешь есть столько-то часов?'},
+ {t:3.4,  hour:null, unit:'',      text:'Это Морковчик.'},
+ {t:6.4,  hour:null, unit:'',      text:'И сегодня он готов показать на себе этот опасный опыт.'},
+ {t:10.2, hour:4,    unit:'часа',  text:'Организм тратит глюкозу из крови и запас гликогена в печени.'},
+ {t:15.4, hour:8,    unit:'часов', text:'Гликоген на исходе — тело переходит на жиры.'},
+ {t:20.6, hour:12,   unit:'часов', text:'Жиры горят, в крови растут кетоны.'},
+ {t:25.8, hour:24,   unit:'часа',  text:'Печень сама делает глюкозу, голод стихает.'},
+ {t:31.0, hour:36,   unit:'часов', text:'Тело экономит энергию, но теряет воду и соли.'},
+ {t:36.2, hour:null, unit:'',      text:'Подписывайтесь на канал — ссылка на канал в Макс в описании.'}
+];
+const DURATION=40, RC=942.5;
+const midi=n=>440*Math.pow(2,(n-69)/12);
+
+function noiseHit(ac,out,T,when,dur,gain,freq,q){
+ const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*(dur+0.05)),ac.sampleRate);
+ const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource();s.buffer=buf;
+ const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=freq;f.Q.value=q;
+ const g=ac.createGain();g.gain.setValueAtTime(0.0001,T+when);g.gain.exponentialRampToValueAtTime(gain,T+when+dur*0.35);g.gain.exponentialRampToValueAtTime(0.0001,T+when+dur);
+ s.connect(f);f.connect(g);g.connect(out);s.start(T+when);s.stop(T+when+dur+0.05);
+}
+
+function scheduleAudio(ac,T){
+ const out=ac.createGain();out.gain.value=0.9;out.connect(ac.destination);
+ const chords=[[0,3.4,[57,60,64]],[3.4,3.0,[53,57,60]],[6.4,3.8,[48,52,55]],[10.2,5.2,[57,60,64]],[15.4,5.2,[53,57,60]],[20.6,5.2,[48,52,55]],[25.8,5.2,[55,59,62]],[31.0,5.2,[57,60,64]],[36.2,3.8,[48,52,55]]];
+ chords.forEach(([st,dur,notes]){
+  notes.forEach((nn,i)=>{
+   const o=ac.createOscillator();o.type=i===0?'sine':'triangle';o.frequency.value=midi(nn);
+   const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=800;f.Q.value=0.5;
+   const g=ac.createGain();g.gain.setValueAtTime(0.0001,T+st);g.gain.exponentialRampToValueAtTime(0.07,T+st+dur*0.3);g.gain.exponentialRampToValueAtTime(0.0001,T+st+dur);
+   o.connect(f);f.connect(g);g.connect(out);o.start(T+st);o.stop(T+st+dur+0.05);
+  });
+ });
+ for(let t=10.2;t<36.0;t+=0.6){
+  const o=ac.createOscillator();o.type='sine';o.frequency.value=midi(33);
+  const g=ac.createGain();g.gain.setValueAtTime(0.0001,T+t);g.gain.exponentialRampToValueAtTime(0.15,T+t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,T+t+0.42);
+  o.connect(g);g.connect(out);o.start(T+t);o.stop(T+t+0.5);
+ }
+ for(let t=10.2;t<36.0;t+=1){
+  const o=ac.createOscillator();o.type='triangle';o.frequency.value=1400;
+  const g=ac.createGain();g.gain.setValueAtTime(0.0001,T+t);g.gain.exponentialRampToValueAtTime(0.045,T+t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,T+t+0.06);
+  o.connect(g);g.connect(out);o.start(T+t);o.stop(T+t+0.08);
+ }
+ [3.4,6.4,10.2,15.4,20.6,25.8,31.0,36.2].forEach(w=>noiseHit(ac,out,T,w,0.5,0.10,700,0.9));
+ [10.2,15.4,20.6,25.8,31.0,36.2].forEach(w=>{
+  [880,1320].forEach((fr,k)=>{
+   const o=ac.createOscillator();o.type='sine';o.frequency.value=fr;
+   const g=ac.createGain();g.gain.setValueAtTime(0.0001,T+w);g.gain.exponentialRampToValueAtTime(k?0.05:0.09,T+w+0.01);g.gain.exponentialRampToValueAtTime(0.0001,T+w+0.7);
+   o.connect(g);g.connect(out);o.start(T+w);o.stop(T+w+0.75);
+  });
+ });
+}
+
+let ac=null,started=false,t0=0,cur=-1,raf=0;
+function applyScene(i){
+ const s=SCENES[i];
+ stage.setAttribute('data-s',String(i));
+ subBox.classList.remove('on');subBox.textContent=s.text;void subBox.offsetWidth;subBox.classList.add('on');
+ clock.style.opacity=s.hour?1:.28;
+ mode.style.opacity=s.hour?1:0;
+ if(!s.hour){num.textContent='0';unit.textContent='';ringFg.style.strokeDashoffset=RC;}
+ bunny.classList.remove('pop');void bunny.offsetWidth;bunny.classList.add('pop');
+ num.classList.remove('pop');void num.offsetWidth;num.classList.add('pop');
+}
+function frame(now){
+ const t=(now-t0)/1000;
+ if(t>=DURATION){finish();return;}
+ let i=0;for(let k=0;k<SCENES.length;k++)if(t>=SCENES[k].t)i=k;
+ if(i!==cur){cur=i;applyScene(i);}
+ const s=SCENES[i];
+ if(s.hour){
+  const local=t-s.t;
+  const v=s.hour*Math.min(1,local/1.1);
+  num.textContent=String(Math.max(1,Math.round(v)));
+  unit.textContent=s.unit;
+  ringFg.style.strokeDashoffset=String(RC*(1-Math.min(1,v/48)));
+ }
+ prog.style.width=String(Math.min(100,t/DURATION*100))+'%';
+ raf=requestAnimationFrame(frame);
+}
+function start(){
+ if(started)return;started=true;
+ ac=new (window.AudioContext||window.webkitAudioContext)();
+ if(ac.state==='suspended')ac.resume();
+ scheduleAudio(ac,ac.currentTime+0.06);
+ veil.classList.add('gone');
+ t0=performance.now();
+ raf=requestAnimationFrame(frame);
+}
+function finish(){
+ cancelAnimationFrame(raf);
+ endcard.classList.add('on');
+ try{if(ac)ac.close();}catch(e){}
+}
+
+function encodeWav(buffer){
+ const ch=2,sr=buffer.sampleRate,n=buffer.length,bytes=44+n*ch*2;
+ const ab=new ArrayBuffer(bytes),v=new DataView(ab);
+ const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+ w(0,'RIFF');v.setUint32(4,bytes-8,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);
+ v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);
+ w(36,'data');v.setUint32(40,n*ch*2,true);
+ const L=buffer.getChannelData(0),R=buffer.getChannelData(1)||L;
+ let p=44;
+ for(let i=0;i<n;i++){
+  const l=Math.max(-1,Math.min(1,L[i])),r=Math.max(-1,Math.min(1,R[i]));
+  v.setInt16(p,l<0?l*32768:l*32767,true);v.setInt16(p+2,r<0?r*32768:r*32767,true);p+=4;
+ }
+ return new Blob([ab],{type:'audio/wav'});
+}
+async function exportWav(){
+ const sr=44100,len=Math.ceil(sr*DURATION);
+ const oac=new OfflineAudioContext(2,len,sr);
+ scheduleAudio(oac,0);
+ const buf=await oac.startRendering();
+ const blob=encodeWav(buf);
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='morkovchik_40s.wav';
+ document.body.appendChild(a);a.click();a.remove();
+}
+$('startBtn').addEventListener('click',start);
+document.querySelectorAll('.dlbtn').forEach(b=>b.addEventListener('click',exportWav));
+</script>
+</body>
+</html>
